@@ -141,6 +141,7 @@ function validarFormulario() {
 
 
 // Enviar datos al Flow
+// Enviar datos al Flow
 btn.addEventListener("click", () => {
 
     btn.disabled = true;
@@ -167,14 +168,29 @@ btn.addEventListener("click", () => {
             throw new Error("Error en la solicitud");
         }
 
-        msg.innerHTML = "✅ Gracias, su nueva dirección de correo ha sido registrada.";
+        // Mostrar mensaje de éxito
+        msg.innerHTML =
+            "✅ Gracias, su nueva dirección de correo ha sido registrada.";
+
+        // Reiniciar formulario
+        chk.checked = false;
+        email.value = "";
+        emailContainer.style.display = "none";
+
+        // Dejar otra vez el botón deshabilitado
+        btn.disabled = true;
+        btn.classList.remove("enabled");
 
     })
 
-    .catch(() => {
+    .catch(error => {
 
-        msg.innerHTML = "❌ Hubo un error, inténtelo más tarde.";
+        console.error("Error al enviar:", error);
 
+        msg.innerHTML =
+            "❌ Hubo un error, inténtelo más tarde.";
+
+        // Si falla, permitimos que vuelva a pulsar Enviar
         validarFormulario();
 
     });
